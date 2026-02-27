@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 20 30% 12%;
+    --card: 40 30% 99%;
+    --card-foreground: 20 30% 12%;
+    --popover: 40 30% 99%;
+    --popover-foreground: 20 30% 12%;
+    --primary: 36 80% 45%;
+    --primary-foreground: 40 30% 99%;
+    --secondary: 20 35% 18%;
+    --secondary-foreground: 40 30% 97%;
+    --muted: 35 25% 92%;
+    --muted-foreground: 20 15% 45%;
+    --accent: 0 55% 42%;
+    --accent-foreground: 40 30% 99%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 36 80% 45%;
+    --radius: 0.75rem;
+    --sidebar-background: 20 35% 18%;
+    --sidebar-foreground: 40 30% 97%;
+    --sidebar-primary: 36 80% 45%;
+    --sidebar-primary-foreground: 40 30% 99%;
+    --sidebar-accent: 20 30% 25%;
+    --sidebar-accent-foreground: 40 30% 97%;
+    --sidebar-border: 20 25% 25%;
+    --sidebar-ring: 36 80% 45%;
+    --warm: 30 40% 95%;
+    --warm-foreground: 20 30% 20%;
+    --spice: 12 70% 50%;
+    --turmeric: 45 90% 55%;
+    --leaf: 140 35% 40%;
+  }
+
+  .dark {
+    --background: 20 30% 8%;
+    --foreground: 40 20% 92%;
+    --card: 20 28% 12%;
+    --card-foreground: 40 20% 92%;
+    --popover: 20 28% 12%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 36 80% 50%;
+    --primary-foreground: 20 30% 8%;
+    --secondary: 35 20% 85%;
+    --secondary-foreground: 20 30% 12%;
+    --muted: 20 20% 18%;
+    --muted-foreground: 35 15% 60%;
+    --accent: 0 55% 50%;
+    --accent-foreground: 40 30% 99%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 20 20% 20%;
+    --input: 20 20% 20%;
+    --ring: 36 80% 50%;
+    --sidebar-background: 20 30% 6%;
+    --sidebar-foreground: 40 20% 92%;
+    --sidebar-primary: 36 80% 50%;
+    --sidebar-primary-foreground: 20 30% 8%;
+    --sidebar-accent: 20 25% 15%;
+    --sidebar-accent-foreground: 40 20% 92%;
+    --sidebar-border: 20 20% 15%;
+    --sidebar-ring: 36 80% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background: hsl(36 80% 45% / 0.25);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-spice to-accent;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      hsl(20 30% 6% / 0.65) 0%,
+      hsl(20 30% 6% / 0.3) 40%,
+      hsl(20 30% 6% / 0.5) 70%,
+      hsl(20 30% 6% / 0.85) 100%
+    );
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:shadow-xl hover:shadow-foreground/5 hover:-translate-y-1.5;
+  }
+
+  .section-divider {
+    @apply h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
